@@ -1,0 +1,30 @@
+{
+  "name": "hermes-dashboard",
+  "version": "0.1.0",
+  "description": "Hermes Desktop plugin: Today dashboard with a note graph and a locked portfolio panel.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "d3-force": "3.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.2",
+    "@types/d3-force": "3.0.10",
+    "@types/node": "22.20.5",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "esbuild": "0.28.1",
+    "jsdom": "29.1.1",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "typescript": "6.0.3",
+    "vitest": "4.1.11"
+  }
+}

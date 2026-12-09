@@ -1,0 +1,30 @@
+# Today sections for the Hermes dashboard.
+#
+# The dashboard reads $HERMES_HOME/dashboard/sources.yaml (or the file the sources_file setting names). Until
+# that file exists it uses this one. To make your own, copy this file and today_example.py there and edit them.
+#
+# Each section runs one program: without a shell, with no input, in this file's folder, at most every
+# refresh_minutes, killed after timeout_s (default 30). "{python}" is the Python interpreter running Hermes.
+# The program prints one JSON object on stdout (at most 256 KiB):
+#
+#   {"items": [{"title": "...",                # required
+#               "detail": "...", "badge": "...", "time": "2026-12-09T14:00:00+09:00", "time_label": "...",
+#               "tone": "good | warn | bad | muted", "progress": 0-100, "url": "https://...",
+#               "note": "Folder/Note name"}],   # a wiki note the item opens in the reader
+#    "note": "a line under the section", "total": 12}
+#
+# Fields: id (a-z, 0-9, -), title, kind (only "command"), options.argv, refresh_minutes (1-1440, default 15),
+# max_items (1-50, default 30), timeout_s (1-120, default 30), enabled (default true).
+# A few ids have their own view (see the README); any other id is shown as a plain list.
+sections:
+  - id: dday
+    title: Countdowns
+    kind: command
+    refresh_minutes: 60
+    options: {argv: ["{python}", today_example.py, countdown, "New Year=01-01", "Midsummer=06-21"]}
+
+  - id: getting-started
+    title: Getting started
+    kind: command
+    refresh_minutes: 1440
+    options: {argv: ["{python}", today_example.py, hello]}

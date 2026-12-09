@@ -1,0 +1,123 @@
+name: hermes-dashboard
+version: 0.1.0
+manifest_version: 2
+api_version: 1
+description: "A Today page for Hermes Desktop: a day ruler and schedule (Google Calendar), a Notion task board, a knowledge graph over your note folders with a reader and editor, a media-notes board, and Today sections from your own scripts."
+author: "irregular6612"
+license: MIT
+tags: [dashboard, today, desktop, graph]
+requires_hermes: ">=0.22.6"
+platforms: [macos]
+provides_tools: []
+provides_hooks: []
+optional_env:
+  - name: HERMES_DASHBOARD_GOOGLE_CLIENT_ID
+    description: "Client ID of your own Google Cloud OAuth client (Desktop app type), for the calendar"
+    url: "https://console.cloud.google.com/apis/credentials"
+  - name: HERMES_DASHBOARD_GOOGLE_CLIENT_SECRET
+    description: "Client secret of the same Google OAuth client"
+    secret: true
+oauth:
+  - id: google
+    authorize_url: https://accounts.google.com/o/oauth2/v2/auth
+    token_url: https://oauth2.googleapis.com/token
+    scopes:
+      - https://www.googleapis.com/auth/calendar.readonly
+    client_id_env: HERMES_DASHBOARD_GOOGLE_CLIENT_ID
+    client_secret_env: HERMES_DASHBOARD_GOOGLE_CLIENT_SECRET
+    hosts: [www.googleapis.com]
+    authorize_params: {access_type: offline, prompt: consent}
+config_schema:
+  language:
+    type: str
+    default: "en"
+    choices: [en, ko]
+    label: Language
+    description: "Language of the dashboard: en (English) or ko (Korean)."
+  sources_file:
+    type: str
+    default: ""
+    label: Sources file
+    description: "YAML file that lists the Today sections and the commands that fill them. Empty = $HERMES_HOME/dashboard/sources.yaml."
+  brain_root:
+    type: str
+    default: ""
+    label: Brain folder
+    description: "Folder of Markdown pages in people/, projects/, companies/, concepts/, decisions/ (a gbrain brain export or any notes laid out that way). Empty = no brain graph."
+  wiki_root:
+    type: str
+    default: ""
+    label: Wiki folder
+    description: "Root folder of a Markdown wiki (an Obsidian vault folder, for example). Empty = no wiki graph or media board."
+  media_dir:
+    type: str
+    default: "Media"
+    label: Media notes folder
+    description: "Folder of video and podcast notes, relative to the wiki folder."
+  calendar_provider:
+    type: str
+    default: "google"
+    choices: [google, briefing]
+    label: Calendar
+    description: "google: Google Calendar through your Hermes sign-in, falling back to the briefing text. briefing: only the 'schedule' and 'week' Today sections."
+  google_include:
+    type: str
+    default: ""
+    label: Google calendars to show
+    description: "Comma-separated calendar names. Empty = every calendar except birthdays, holidays and contacts."
+  google_exclude:
+    type: str
+    default: ""
+    label: Google calendars to hide
+    description: "Comma-separated calendar names to leave out."
+  todo_provider:
+    type: str
+    default: "notion"
+    choices: [notion, none]
+    label: Tasks
+    description: "notion: a Notion database shown as a board (needs the Notion token). none: no task list."
+  notion_tasks_db:
+    type: str
+    default: ""
+    label: Notion Tasks database ID
+    description: "Empty = find the database titled 'Tasks' that the integration can see."
+  notion_parent_title:
+    type: str
+    default: ""
+    label: Notion parent page title
+    description: "When more than one 'Tasks' database is shared with the integration, the title of the page above the one to use."
+  board_columns:
+    type: str
+    default: ""
+    label: Board columns
+    description: "Comma-separated Status names to show as columns, in order. Empty = Inbox, Next Action, Not started, In progress, Completed (the ones that exist)."
+  gbrain_url:
+    type: str
+    default: "http://127.0.0.1:3131/mcp"
+    label: gbrain MCP URL
+    description: "Your gbrain HTTP server (gbrain serve --http). Used only to save brain pages edited in the reader."
+  gbrain_token:
+    type: secret
+    env: HERMES_DASHBOARD_GBRAIN_TOKEN
+    label: gbrain token
+    description: "Bearer token your gbrain HTTP server accepts. Needed only to edit brain pages from the reader."
+  notion_token:
+    type: secret
+    env: HERMES_DASHBOARD_NOTION_TOKEN
+    label: Notion integration token
+    description: "Internal integration secret (notion.so/my-integrations). Share the page that holds your Tasks database with the integration."
+  google_client_id:
+    type: secret
+    env: HERMES_DASHBOARD_GOOGLE_CLIENT_ID
+    label: Google OAuth client ID
+    description: "Your own Google Cloud OAuth client (Desktop app). After saving the ID and secret, run `hermes auth add hermes-dashboard:google` in a terminal."
+  google_client_secret:
+    type: secret
+    env: HERMES_DASHBOARD_GOOGLE_CLIENT_SECRET
+    label: Google OAuth client secret
+    description: "Hermes sends it only to Google's token endpoint."
+  people_password:
+    type: secret
+    env: HERMES_DASHBOARD_PEOPLE_PASSWORD
+    label: People area password
+    description: "Optional. When set, the brain's people/ pages stay out of the graph and the reader until this password is entered; they lock again after 10 minutes. A screen cover, not encryption. Empty = no lock."

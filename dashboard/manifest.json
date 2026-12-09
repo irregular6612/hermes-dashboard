@@ -1,0 +1,8 @@
+{
+  "name": "hermes-dashboard",
+  "label": "Dashboard",
+  "description": "Today dashboard: schedule, Notion task board, knowledge graph with a note reader, media notes and Today sections.",
+  "icon": "calendar",
+  "version": "0.1.0",
+  "api": "plugin_api.py"
+}
